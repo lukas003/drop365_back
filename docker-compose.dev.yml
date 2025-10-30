@@ -1,0 +1,64 @@
+# version: '3.9'
+
+# services:
+#   backend:
+#     container_name: nest-backend
+#     build:
+#       context: .
+#       dockerfile: Dockerfile.dev
+#     ports:
+#       - '3000:3000'
+#     volumes:
+#       - .:/app:cached
+#       - /app/node_modules
+#     environment:
+#       - NODE_ENV=development
+
+
+
+
+
+# version: "3.9"
+
+# services:
+#   backend:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile.dev
+#     container_name: nest-backend
+#     ports:
+#       - "3000:3000"
+#     volumes:
+#       - .:/app
+#       - /app/node_modules
+#     environment:
+#       - NODE_ENV=development
+#       - CHOKIDAR_USEPOLLING=true
+#       - WATCHPACK_POLLING=true
+#       - FORCE_COLOR=1
+#     command: npm run start:dev
+
+
+
+
+version: "3.9"
+
+services:
+  backend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: nest-backend-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app:cached
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      - FORCE_COLOR=1
+    command: >
+      sh -c "npm install -g ts-node-dev &&
+             ts-node-dev --respawn --transpile-only --poll src/main.ts"
